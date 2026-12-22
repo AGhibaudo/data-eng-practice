@@ -7,7 +7,8 @@ Se podrían filtrar por tre scolumnas:
 
 Experimiento: Al utilizar un alias en el select y querer reutilizarlo en el where, no estamos refiriendonos a la columna de nuestra BD
 por ende, no podriamos ejecutar la consulta.
-
+---
+## ¿En qué orden evalúa MySQL un query y por qué importa? 
 1. Orden de ejecución:
 - FROM: Se elige la tabla para obtener los registros de la BD.
 - JOIN: Obtiene registros de datos coincidentes de otras tablas.
@@ -18,6 +19,32 @@ por ende, no podriamos ejecutar la consulta.
 - ORDER BY: Ordena los datos finales.
 - LIMIT: Recorta el resultado ya ordenado.
 
+## ¿Cómo se comporta LIKE con mayúsculas en MySQL y cómo lo cambiás?
 2. El comportamiento depende del collation de la columna, no del like en sí, con collation por defecto,
 la comparación ignora mayúsculas y también acentos.
 LIKE BINARY compara byte a byte, permitiendo distinguir ambas cosas.
+--- 
+## Experimento
+> ¿Que pasa si usamos un alias del SELECT en el WHERE?
+
+El utilizar el ALIAS en un WHERE es un error, se debe a como se ejecutan las consultas, ya que en el orden de ejecución primero se encuentra el WHERE antes que el SELECT, por ende al hacer referencia a una columna dentro de la cláusula SELECT (la definida como horas), esta todavía no existe, porque no se ejecuto, por ende nos da un error en donde nuestro WHERE no encuentra esa columna denotada en el alias.
+
+# Día 2
+
+## ¿Cuándo un LEFT JOIN te da NULL y cómo lo aprovechás para encontrar 'lo que no existe'?
+1. El LEFT JOIN conserva todas las filas de la tabla izquierda, cuando no tiene relación con la tabla de la derecha (pareja), estas columnas salen como nulas (NULL)
+* Este null sirve filtrando por ejemplo WHERE primary_key_tabla_derecha IS NULL, nos quedarán solo las filas de la izquierda que no tengan correspondencia.
+> ¿Cuando no debemos usarlo ?
+* Cuando filtramos por una columna que nunca sea NULL en una fila real (primary key o la columna del join), porque si usamos una columna que pueda ser NULL de verdad, mezclámos filas sin parejas con fials que sí tienen parejas, pero con ese dato vacio. Y un IS NOT NULL sobre es lo mismo que realizar un INNER JOIN.
+## Si pongo una condición de la tabla derecha en el WHERE de un LEFT JOIN, ¿qué pasa con el resultado?
+2. Las filas sin pareja tienen NULL en esa columna, la condición se cumple y esas filas se descartan.
+* El LEFT JOIN funciona como un INNER JOIN y perdemos filas que queríamos conservar.
+* Alternativa: Poner la condición en el ON, donde decidimos qué filas de la derecha se emparejan, y las de la izquierda sin pareja se conservan con null.
+### Ejemplos
+El WHERE se comporta como un INNER JOIN
+> SELECT COUNT(DISTINCT f.film_id) FROM film f LEFT JOIN inventory i ON i.film_id = f.film_id WHERE i.store_id = 1;
+
+El ON conserva todas las películas
+
+> SELECT COUNT(DISTINCT f.film_id) FROM film f LEFT JOIN inventory i ON i.film_id = f.film_id AND i.store_id = 1;
+
