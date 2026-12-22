@@ -48,3 +48,20 @@ El ON conserva todas las películas
 
 > SELECT COUNT(DISTINCT f.film_id) FROM film f LEFT JOIN inventory i ON i.film_id = f.film_id AND i.store_id = 1;
 
+# Día 2
+
+## ¿Cuándo usás WHERE y cuándo HAVING? Dame un ejemplo con payment
+* WHERE se encarga de filtrar las fiilas individuales antes de que se agrupen los datos.
+* HAVING filtra los grupos ya formados una vez aplicadas las funciones de agregación (SUM, COUNT, AVG, etc).
+Ejemplo
+```
+    SELECT c.customer_id, c.first_name, c.last_name, SUM(p.amount) AS total
+    FROM customer c JOIN payment p ON c.customer_id = p.customer_id 
+    WHERE c.first_name LIKE 'E%'
+    GROUP BY c.customer_id, c.first_name, c.last_name
+    HAVING SUM(p.amount) >= 125    
+```
+
+## ¿Por qué COUNT(*) y COUNT(columna) pueden dar distinto?
+* COUNT(*) -> Cuenta el total de filas que tiene la tabla (o que cumplen el filtro WHERE), sin importar si sus columnas contienen valores nulos o no.
+* COUNT(columna) -> Cuenta únicamente la cantidad de filas donde esa columna en específico no sea NULL. Por lo tanto, si la tabla tiene X filas y esa columna tiene valores NULL, el resultado será X - cantidad de valores NULL.
