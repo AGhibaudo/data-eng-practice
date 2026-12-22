@@ -23,7 +23,7 @@ por ende, no podriamos ejecutar la consulta.
 2. El comportamiento depende del collation de la columna, no del like en sí, con collation por defecto,
 la comparación ignora mayúsculas y también acentos.
 LIKE BINARY compara byte a byte, permitiendo distinguir ambas cosas.
---- 
+
 ## Experimento
 > ¿Que pasa si usamos un alias del SELECT en el WHERE?
 
@@ -65,3 +65,13 @@ Ejemplo
 ## ¿Por qué COUNT(*) y COUNT(columna) pueden dar distinto?
 * COUNT(*) -> Cuenta el total de filas que tiene la tabla (o que cumplen el filtro WHERE), sin importar si sus columnas contienen valores nulos o no.
 * COUNT(columna) -> Cuenta únicamente la cantidad de filas donde esa columna en específico no sea NULL. Por lo tanto, si la tabla tiene X filas y esa columna tiene valores NULL, el resultado será X - cantidad de valores NULL.
+
+## Experimento
+> Provocá dos errores a propósito. 
+    
+1) Seleccioná first_name y SUM(amount) sin poner first_name en el GROUP BY (con GROUP BY customer_id). 
+* Error 1055 (ONLY_FULL_GROUP_BY): first_name no está en el GROUP BY ni dentro de una agregación, y MySQL
+no sabe qué valor mostrar. Se corrige agregando la columna al GROUP BY.
+2) Filtrá categorías con WHERE COUNT(*) > 60. Leé cada error y explicá con el orden de evaluación qué está mal.
+*  Error 1111 (Invalid use of group function): WHERE se evalúa antes de agrupar, cuando COUNT(*) todavía no
+existe. Se corrige haciendo uso de HAVING.
