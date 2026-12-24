@@ -1,4 +1,4 @@
-# Día 1
+# Día 1 - Entorno y SELECT
 Ejercicio 1:
 Se podrían filtrar por tre scolumnas:
 1. Año de lanzamiento (release_year)
@@ -29,7 +29,7 @@ LIKE BINARY compara byte a byte, permitiendo distinguir ambas cosas.
 
 El utilizar el ALIAS en un WHERE es un error, se debe a como se ejecutan las consultas, ya que en el orden de ejecución primero se encuentra el WHERE antes que el SELECT, por ende al hacer referencia a una columna dentro de la cláusula SELECT (la definida como horas), esta todavía no existe, porque no se ejecuto, por ende nos da un error en donde nuestro WHERE no encuentra esa columna denotada en el alias.
 
-# Día 2
+# Día 2 - JOINs
 
 ## ¿Cuándo un LEFT JOIN te da NULL y cómo lo aprovechás para encontrar 'lo que no existe'?
 1. El LEFT JOIN conserva todas las filas de la tabla izquierda, cuando no tiene relación con la tabla de la derecha (pareja), estas columnas salen como nulas (NULL)
@@ -48,7 +48,7 @@ El ON conserva todas las películas
 
 > SELECT COUNT(DISTINCT f.film_id) FROM film f LEFT JOIN inventory i ON i.film_id = f.film_id AND i.store_id = 1;
 
-# Día 2
+# Día 3 - Agregaciones
 
 ## ¿Cuándo usás WHERE y cuándo HAVING? Dame un ejemplo con payment
 * WHERE se encarga de filtrar las fiilas individuales antes de que se agrupen los datos.
@@ -75,3 +75,20 @@ no sabe qué valor mostrar. Se corrige agregando la columna al GROUP BY.
 2) Filtrá categorías con WHERE COUNT(*) > 60. Leé cada error y explicá con el orden de evaluación qué está mal.
 *  Error 1111 (Invalid use of group function): WHERE se evalúa antes de agrupar, cuando COUNT(*) todavía no
 existe. Se corrige haciendo uso de HAVING.
+
+# Día 4 - Subconsultas y CTEs
+
+## ¿Qué es una subconsulta correlacionada y por qué puede ser lenta?
+* Una subconsulta correlacionada es uan consulta interna que depende de valores de la consulta externa y que es evaluada por cada fila que procesa esa consulta externa.
+* Esta puede ser lenta en tablas grandes, ya que al evaluar cada fila si tenemos una tabla grande, reduciria el rendimiento.
+
+## ¿Cuándo preferís una CTE a una subconsulta?
+* Cuando queremos mejorar la legibilidad de nuestro código, para al reutilización de esta en la misma consulta.
+* La legibilidad nos ayuda a poder probar cada bloque por separado.
+* También se puede utilizar para consultas recursivas, siendo la única forma estándar de recorrer jerarquías o árboles.
+
+# Día 5 - Git
+
+## Por qué conviene trabajar en ramas?
+
+## ¿Qué hace cada comando: add, commit, push, merge?
