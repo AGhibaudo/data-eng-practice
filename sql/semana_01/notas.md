@@ -90,5 +90,9 @@ existe. Se corrige haciendo uso de HAVING.
 # Día 5 - Git
 
 ## Por qué conviene trabajar en ramas?
-
+Conviene trabajar en ramas porque permite avanzar en paralelo sin romper lo que ya funciona, logrando probar ideas o soluciones a problemas, cambios de çodigo, entre otros.
 ## ¿Qué hace cada comando: add, commit, push, merge?
+* *add*: Permite especificar que archivos queremos controlar.
+* *commit*: Permite confirmar los cambios.
+* *push*: Permite enviar los cambios al servidor.
+* *merge*: Permite combinar una rama con otra.
