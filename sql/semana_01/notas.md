@@ -96,3 +96,20 @@ Conviene trabajar en ramas porque permite avanzar en paralelo sin romper lo que 
 * *commit*: Permite confirmar los cambios.
 * *push*: Permite enviar los cambios al servidor.
 * *merge*: Permite combinar una rama con otra.
+
+# Día 6 - Práctica mixta
+
+##  Explicá ETL vs ELT con un ejemplo de tus datos.
+- ETL: Extraemos los datos de una fuente de datos, transformamos los datos que vengan por defecto mal formateados, con valores nulos o con valores atípicos, los cargamos de forma que tengamos un conjunto de datos limpios.
+Ejemplo:
+* Un script que lea los pagos, descarte aquellos pagos con valores nulos, convierta las fechas y carga solo la tabla limpia de la BD.
+- ELT: Extraemos, cargamos a un almacenamiento de datos (Data Warehpise ej), luego esto lo transformamos.
+Ejemplo:
+* Se copia la Tabla tal cual, luego se crea una tabla limpia a partir de ella.
+
+##  ¿Qué problemas aparecen cuando varios joins multiplican filas?
+Al unir una tabla con otra en relación 1:N o N:M y la unión no oesta del lado de muchos, cada fila del lado uno se repite una vez por cad apareja que tenga, si esta tiene muchos joins, estas repeticiones se multiplican entre sí. 
+Esto causa:
+* Filas duplicadas en el resultado.
+* Más volumen, ya que el reusltado intermedio crece y el query es más lento y más caro.
+* Agregaciones con reusltados erroneos, ya que cuentan la misma fila varias veces y los totales quedan mal (SUM y COUNT).
