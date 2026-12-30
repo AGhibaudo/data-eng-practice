@@ -113,3 +113,6 @@ Esto causa:
 * Filas duplicadas en el resultado.
 * Más volumen, ya que el reusltado intermedio crece y el query es más lento y más caro.
 * Agregaciones con reusltados erroneos, ya que cuentan la misma fila varias veces y los totales quedan mal (SUM y COUNT).
+
+# Día 7 - Repaso
+Repaso de conceptos varios: Agregaciones, Subqueries, CTE
